@@ -14,17 +14,9 @@ https://x-f1reball-x.github.io/ps4-jb/
 ## How to use
 
 1. Fully power on the console (not Rest Mode).
-2. Open the PS4 browser to the live URL (or your LAN host).
+2. Open the PS4 browser to the live URL.
 3. Press **Start** and wait for the stages.
 4. On success GoldHEN loads and the welcome screen shows.
-
-## Local hosting
-
-```powershell
-.\start-host.ps1
-```
-
-HTTP on port **8080**. On the PS4 browser: `http://<your-pc-lan-ip>:8080/`
 
 ## Credits
 
