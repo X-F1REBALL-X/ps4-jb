@@ -92,4 +92,22 @@ async function main() {
 }
 
 logger.init();
-main();
+
+function __wobRun() {
+  try { if (typeof window.__fbStartElapsed === 'function') window.__fbStartElapsed(); } catch (e) {}
+  return main()
+    .then(function () {
+      try { if (typeof window.__fbOnDone === 'function') window.__fbOnDone(); } catch (e) {}
+    })
+    .catch(function (err) {
+      logger.error(err && err.message ? err.message : String(err));
+      try { if (typeof window.__fbOnSoftFail === 'function') window.__fbOnSoftFail(); } catch (e) {}
+    });
+}
+
+if (window.__wobAutoStart === false) {
+  window.__wobStart = __wobRun;
+} else {
+  __wobRun();
+}
+
