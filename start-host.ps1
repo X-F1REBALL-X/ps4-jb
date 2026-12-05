@@ -1,16 +1,15 @@
-# PS4 13.52 / 14.00 / 14.02 local HTTP host (AppCache MIME fixed)
-# Serves the host/ folder. On PS4 open the printed http:// URL only (no extra title text).
+﻿# Local HTTP host for PS4 9.00-14.02 (Wobkot chain).
+# Serves the host/ folder. On the console browser open the printed http:// URL.
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $hostDir = Join-Path $root 'host'
 $port = 8080
 
-if (-not (Test-Path (Join-Path $hostDir 'jb.html'))) {
-  Write-Error "Missing host/jb.html under $root"
+if (-not (Test-Path (Join-Path $hostDir 'index.html'))) {
+  Write-Error "Missing host/index.html under $root"
   exit 1
 }
 
-# Prefer a LAN IPv4 for the PS4 browser hint
 $ip = $null
 try {
   $ip = (Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop |
@@ -37,24 +36,30 @@ import os
 os.chdir(r'$($hostDir -replace "'", "''")')
 class H(SimpleHTTPRequestHandler):
     extensions_map = SimpleHTTPRequestHandler.extensions_map.copy()
+    extensions_map['.manifest'] = 'text/cache-manifest'
     extensions_map['.appcache'] = 'text/cache-manifest'
     def guess_type(self, path):
-        if path.endswith('.appcache'):
+        if path.endswith('.manifest') or path.endswith('.appcache'):
             return 'text/cache-manifest'
+        if path.endswith('.js'):
+            return 'application/javascript'
         return SimpleHTTPRequestHandler.guess_type(self, path)
-print('PS4 13.52/14.00/14.02 host http://0.0.0.0:$port/', flush=True)
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-store')
+        SimpleHTTPRequestHandler.end_headers(self)
+print('host http://0.0.0.0:$port/', flush=True)
 ThreadingHTTPServer(('0.0.0.0', $port), H).serve_forever()
 "@
 
-$tmp = Join-Path $env:TEMP 'ps4_1400_host_server.py'
+$tmp = Join-Path $env:TEMP 'ps4_local_host_server.py'
 Set-Content -Path $tmp -Value $py -Encoding UTF8
 
 Write-Host "Serving $hostDir"
 Write-Host ""
-Write-Host "PS4 browser (HTTP):"
+Write-Host "Console browser (HTTP):"
 Write-Host "  http://${ip}:${port}/"
 Write-Host "  http://${ip}:${port}/cache.html"
-Write-Host "  http://${ip}:${port}/jb.html"
+Write-Host "  http://${ip}:${port}/index.html"
 Write-Host ""
 Write-Host "Ctrl+C to stop."
 python $tmp

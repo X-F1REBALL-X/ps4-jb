@@ -1,8 +1,7 @@
-# PS4 13.52 / 14.00 / 14.02 Jailbreak
+﻿# PS4 Host 9.00 - 14.02
 
-WebKit + kernel jailbreak host for PlayStation 4 firmware **13.52**, **14.00**, and **14.02**. After the stages succeed, the host loads **GoldHEN**.
-
-- **13.52 / 14.00 / 14.02** - Afterglow kernel stage
+Local and Pages host for PlayStation 4 firmware **9.00 through 14.02**.
+Uses the **Wobkot** chain, then loads **GoldHEN**.
 
 ## Live host
 
@@ -10,16 +9,14 @@ https://x-f1reball-x.github.io/ps4-jb/
 
 ## Payload
 
-- **GoldHEN v2.4b18.14** (`hen.bin` / `payload.bin`, 298776 bytes)
-- sha256 `c5480587d99efc2e3cc132352d9b7cf052dd3068280f1686e7fbb37d57e9ba8b`
+- **GoldHEN** (`src/ps4/payload.bin`, 298776 bytes)
 
 ## How to use
 
 1. Fully power on the console (not Rest Mode).
 2. Open the PS4 browser to the live URL (or your LAN host).
-3. Press **Start** and wait for the progress bar.
-4. On success: **DONE**, then the welcome splash for about 3 seconds.
-5. On failure: retry (up to 3 in-page attempts, then reload; up to 10 reloads).
+3. Wait for the on-screen stages to finish.
+4. On success GoldHEN loads.
 
 ## Local hosting
 
@@ -27,17 +24,17 @@ https://x-f1reball-x.github.io/ps4-jb/
 .\start-host.ps1
 ```
 
-HTTP on port **8080**. On the PS4 browser: `http://<your-pc-lan-ip>:8080/jb.html`
+HTTP on port **8080**. On the PS4 browser: `http://<your-pc-lan-ip>:8080/`
 
 ## Credits
 
-- **well0nez / m0zz** - Afterglow (WebKit + kernel exploit chain), including 14.02
+- **Karo Sharifi / Wobkot** - host chain used here
 - **SiSTR0 / GoldHEN team** - GoldHEN
-- **X-F1REBALL-X** - this host
+- **X-F1REBALL-X** - this host packaging
 
 ## Disclaimer
 
-Educational / research use on consoles you own. Use at your own risk.
+For consoles you own. Use at your own risk.
 
 ## License
 
