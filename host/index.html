@@ -264,7 +264,7 @@ window.jailbreakSuccess = function () {
 <script>try{document.title='';}catch(e){}</script>
 <div id="ghWelcome" aria-hidden="true"><img src="welcome-goldhen.jpg" alt="Welcome to GoldHEN by SiSTRo" width="1280" height="720"></div>
 <div class="wrap">
-  <div class="ver-pill" id="appVer">13.52-14.02</div>
+  <div class="ver-pill" id="appVer">9.00-14.02</div>
 
   <div id="splash" aria-hidden="false">
     <main class="main">
@@ -316,7 +316,7 @@ window.jailbreakSuccess = function () {
           <i></i>
         </div>
       </div>
-      <p class="pill-run" id="status">Jailbreak started</p>
+      <p class="pill-run" id="status">GoldHEN will load</p>
       <div id="progWrap" hidden aria-hidden="true">
         <div id="progTrack"><div id="progBar"></div></div>
         <div id="progressPct">0%</div>
@@ -453,7 +453,7 @@ window.jailbreakSuccess = function () {
       elapsedStart = 0;
       if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
       startElapsed();
-      if (statusEl) statusEl.textContent = 'Jailbreaking';
+      if (statusEl) statusEl.textContent = 'Loading GoldHEN';
     } catch (e) {}
   };
 
@@ -785,7 +785,7 @@ window.jailbreakSuccess = function () {
     setText('ldChain', CHAIN);
     setText('autoStartState', autoOn ? 'On' : 'Off');
     if (fw && fw !== '-') {
-      setText('appVer', '13.52-14.02');
+      setText('appVer', '9.00-14.02');
       var ht = document.querySelector('.home-title');
       if (ht) ht.innerHTML = '<span class="wk">PS4</span> ' + fw + ' Jailbreak';
       var tm = document.getElementById('titleMsg');
