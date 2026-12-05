@@ -1,7 +1,7 @@
 ﻿# PS4 Host 9.00 - 14.02
 
-Local and Pages host for PlayStation 4 firmware **9.00 through 14.02**.
-Uses the **Wobkot** chain, then loads **GoldHEN**.
+WebKit and kernel jailbreak host for PlayStation 4 firmware **9.00 through 14.02**.
+After the stages finish it loads **GoldHEN**.
 
 ## Live host
 
@@ -9,14 +9,14 @@ https://x-f1reball-x.github.io/ps4-jb/
 
 ## Payload
 
-- **GoldHEN** (`src/ps4/payload.bin`, 298776 bytes)
+- **GoldHEN** (`host/src/ps4/payload.bin`, 298776 bytes)
 
 ## How to use
 
 1. Fully power on the console (not Rest Mode).
 2. Open the PS4 browser to the live URL (or your LAN host).
-3. Wait for the on-screen stages to finish.
-4. On success GoldHEN loads.
+3. Press **Start** and wait for the stages.
+4. On success GoldHEN loads and the welcome screen shows.
 
 ## Local hosting
 
@@ -28,9 +28,9 @@ HTTP on port **8080**. On the PS4 browser: `http://<your-pc-lan-ip>:8080/`
 
 ## Credits
 
-- **Karo Sharifi / Wobkot** - host chain used here
+- **ufm42** - Wobkot exploit chain
 - **SiSTR0 / GoldHEN team** - GoldHEN
-- **X-F1REBALL-X** - this host packaging
+- **X-F1REBALL-X** - host UI
 
 ## Disclaimer
 
