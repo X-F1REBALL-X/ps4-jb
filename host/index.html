@@ -1198,7 +1198,8 @@ window.jailbreakSuccess = function () {
     ac.addEventListener('noupdate', function () { setSub('Offline cache ready - Press Start'); }, false);
     ac.addEventListener('updateready', function () {
       try { ac.swapCache(); } catch (e) {}
-      setSub('Cache updated - Reload page');
+      setSub('Cache updated - Reloading...');
+      setTimeout(function () { window.location.reload(); }, 500);
     }, false);
   })();
 
