@@ -1,4 +1,4 @@
-﻿# PS4 Host
+# PS4 Host
 
 Two hosts in this repo:
 
@@ -16,7 +16,7 @@ https://x-f1reball-x.github.io/ps4-jb/
 3. Press **Start** and wait for the stages.
 4. On success GoldHEN loads and the welcome screen shows.
 
-Payload: GoldHEN (`host/src/ps4/payload.bin`, 298776 bytes).
+Payload: GoldHEN v2.4b19 (`host/src/ps4/payload.bin`, 324984 bytes).
 
 Local: `.\start-host.ps1` then open the printed `http://` URL on the console.
 

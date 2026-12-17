@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -347,7 +347,7 @@ window.jailbreakSuccess = function () {
     <p class="label slim">Payload</p>
     <div class="opt" id="payloadTile">
       <span class="t">GoldHEN</span>
-      <span class="d" id="payloadVer">v2.4b18.14</span>
+      <span class="d" id="payloadVer">v2.4b19</span>
     </div>
     <p class="hint" id="payloadHint">GoldHEN for FW 9.00 - 14.02</p>
     <p class="label slim">Timing</p>
@@ -372,7 +372,7 @@ window.jailbreakSuccess = function () {
 
 <script>
 (function(){
-  var PAYLOAD = 'GoldHEN v2.4b18.14';
+  var PAYLOAD = 'GoldHEN v2.4b19';
   var CHAIN = 'Afterglow';
   var b = document.getElementById('run');
   var bar = document.getElementById('progBar');
@@ -911,7 +911,7 @@ window.jailbreakSuccess = function () {
     /* Timer starts only when the real jailbreak chain begins (__fbStartElapsed). */
     detectInfo();
     var s = document.createElement('script');
-    s.src = 'src/main.js?v=wob1';
+    s.src = 'src/main.js?v=ghb19';
     s.onload = function () {
       try { if (typeof window.__wobStart === 'function') window.__wobStart(); } catch (e) {}
     };
