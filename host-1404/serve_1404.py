@@ -302,7 +302,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 # the JB page and its stages: a cached copy of any of
                 # these silently runs an older build than the one on disk
                 "index.html", "core.js",
-                "01_fire_bh.js", "02_hen_def.js")
+                "01_fire_bh.js", "02_hen_def.js",
+                "goldhen_2.4b19.bin")
 
     def end_headers(self):
         # The manifest must never be stale-cached by an intermediary, or the
@@ -676,7 +677,8 @@ def main():
     proof_files = ("h.html", "h1_webprocess.html", "a.html", "repl.html",
                    "chain_afunix.js", "core.js", "mem.js",
                    "int64.js", "ps4_offsets.js", "patches/1400.bin",
-                   "patches/hen.bin", "payload.bin")
+                   "patches/hen.bin", "payload.bin",
+                   "patches/goldhen_2.4b19.bin")
     proof_hashes = []
     for name in proof_files:
         path = os.path.join(ROOT, name)

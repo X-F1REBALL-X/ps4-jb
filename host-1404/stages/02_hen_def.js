@@ -1,32 +1,23 @@
 (function () {
   // ===================================================================
-  // H4 -- the 14.04 HEN loader for the zrm page.
+  // H4 -- the 14.04 payload loader for the zrm page.
   //
-  // Same five calls as the proven 14.02 route (HENBIN/HENRWX/HENCOPY/
-  // HENCHECK/HENGO), with ONE difference that matters: the allowlist is
-  // rebuilt from OUR blob, measured offline against hen.bin itself, not
-  // inherited from the 14.02 profile. The 1402 gates would all FAIL here
-  // and failing them would be the correct answer -- 1404 is a different
-  // build with its own dispatcher arms.
+  // Same five calls as the HEN route (BIN/RWX/COPY/CHECK/GO). The only
+  // thing that changes per payload is the allowlist: it is rebuilt from the
+  // exact blob we intend to load and measured offline against that file, so
+  // the console refuses to map anything but the intended bytes.
   //
-  // MEASURED on E:\Ps4-expoit\1404hen\hen.bin, 574,304 B,
-  // sha256 286b451f..ebb1b, head e9 8b 59 00 00 -> entry 0x5990, 9 chunks:
-  //      0x59db   66 2d da 01 66 3d a2 03   sub ax,0x1da ; cmp ax,0x3a2
-  //                                         (the range top is 474+930 = 1404,
-  //                                          the 1402 form 0x3a0 is GONE)
-  //      0x1266c  66 81 ff 7c 05            cmp di,0x57c      (1402 @0x1265e)
-  //      0x2720   66 81 7c 24 16 7c 05      cmp [rsp+0x16],0x57c  (@0x2713)
-  //      0x3b4c   66 81 fe 7c 05            cmp si,0x57c      (@0x3b41)
-  //      0x51e9   66 41 81 fe 7c 05         cmp r14w,0x57c    (@0x51dd)
-  //      0xc8c0   "[HEN]"                   the config tag
-  //   no "[GoldHEN]" anywhere, "/data" present at 0xb7b0, and the
-  //   restart-suppression codegen is absent in BOTH the 1402 and the 1404
-  //   form, so HEN may restart ShellUI itself.
+  // LOADING: GoldHEN v2.4b19 (host/src/ps4/payload.bin, copied here as
+  // patches/goldhen_2.4b19.bin), 324,984 B,
+  // sha256 7d5985ae..1870, head e9 a6 16 00 00 -> entry 0x16ab, 5 chunks,
+  // config tag "[GoldHEN]" at 0x4f263 and no bare "[HEN]" tag.
   //
-  // Each 1404 arm sits a few bytes AFTER its 1402 sibling, which is what a
-  // correctly added `case 1404:` looks like in the compiled switch. Five
-  // independent arms is a much stronger identity check than a hash alone,
-  // because it says the port is IN the code path, not merely in the file.
+  // NOTE: GoldHEN v2.4b19 is the latest GoldHEN, but it is NOT an official
+  // FW 14.04 build (GoldHEN targets up to ~12.02). The kernel .text patches
+  // are already applied by step 1, so this will not brick, but GoldHEN may
+  // simply fail to initialise on 14.04. The first real press on hardware is
+  // the test. The previous HEN 2.2.0 blob (patches/hen_1404_v2.bin) is kept
+  // in the tree but is no longer loaded.
   //
   // NOTHING IS LAUNCHED HERE. H4.go() is a separate call.
   // ===================================================================
@@ -34,9 +25,9 @@
             ready: false, started: false, entry: 0, chunks: 0 };
   window.H4 = H;
 
-  var URL4 = "/patches/hen_1404_v2.bin";
-  var WANT_BYTES = 574464, WANT_ENTRY = 0x5990, CH = 0x10000;
-  var WANT_SHA = "15bcd0bb546e2164e2640bcded2fa8835d4f769b5043288c9636bc7ec37210fe";
+  var URL4 = "/patches/goldhen_2.4b19.bin";
+  var WANT_BYTES = 324984, WANT_ENTRY = 0x16ab, CH = 0x10000;
+  var WANT_SHA = "7d5985ae6ffd22d66f2a25dd56d0ce3212f87fdd4e67bd7d309401bba2991870";
 
   function L(tag, d){
     try {
@@ -81,23 +72,12 @@
     var head = ""; for (var k = 0; k < 6; k++) head += hx2(b[k]);
 
     var g = {
-      bytes:      (n === WANT_BYTES),
-      head_e9:    (b[0] === 0xe9),
-      entry:      (H.entry === WANT_ENTRY),
-      chunks:     (H.chunks === 9),
-      range1404:  at(b, 0x59db, [0x66,0x2d,0xda,0x01,0x66,0x3d,0xa2,0x03]),
-      range1402:  (findB(b, [0x66,0x2d,0xda,0x01,0x66,0x3d,0xa0,0x03]) < 0),
-      cmpdi1404:  at(b, 0x1270c, [0x66,0x81,0xff,0x7c,0x05]),
-      cmpdi1402:  at(b, 0x126fe, [0x66,0x81,0xff,0x7a,0x05]),
-      patchdisp:  at(b, 0x2720,  [0x66,0x81,0x7c,0x24,0x16,0x7c,0x05]),
-      cmpsi1404:  at(b, 0x3b4c,  [0x66,0x81,0xfe,0x7c,0x05]),
-      cmpr14w:    at(b, 0x51e9,  [0x66,0x41,0x81,0xfe,0x7c,0x05]),
-      henTag:     (findB(b, A("[HEN]")) === 0xc960),
-      noGold:     (findB(b, A("[GoldHEN]")) < 0),
-      dataPath:   (findB(b, A("/data")) === 0xb850),
-      mmap1404:   (findB(b, [0x48,0x8d,0xb2,0xc0,0x39,0x3b,0x00]) >= 0),
-      noSuppress: (findB(b, [0x40,0x0f,0x95,0xc5,0x66,0x41,0x81,0xfc,
-                             0x7c,0x05,0x0f,0x95,0xc0,0x21,0xc5]) < 0)
+      bytes:     (n === WANT_BYTES),
+      head_e9:   (b[0] === 0xe9),
+      entry:     (H.entry === WANT_ENTRY),
+      chunks:    (H.chunks === 5),
+      goldTag:   (findB(b, A("[GoldHEN]")) === 0x4f263),
+      noHen:     (findB(b, A("[HEN]")) < 0)
     };
     var fails = [];
     for (var kk in g) if (!g[kk]) fails.push(kk);

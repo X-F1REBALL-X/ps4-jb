@@ -1,4 +1,4 @@
-# 1404hen - one-button HEN for PS4 firmware 14.04
+# 1404hen - one-button GoldHEN for PS4 firmware 14.04
 
 Serves one page to the PS4 browser. Press **JB** and the host walks the
 console through seven gated commands, stopping at the first gate the console's
@@ -26,7 +26,7 @@ the console's answer, and checks it against a gate before sending the next.
 |---|------|------------------------------|
 | 1 | kernel chain + `.text` patches | `SAFE-TO-DIE` |
 | 2 | safe-exit gate | `"safe":true` |
-| 3 | HEN loader | `H4 ready` |
+| 3 | payload loader | `H4 ready` |
 | 4 | payload allowlist | `"passed":true` |
 | 5 | map RWX + copy | `"spotBad":0` |
 | 6 | byte read-back | `"ready":true` |
@@ -57,7 +57,8 @@ commands and the operating notes are in [README-1404.md](README-1404.md).
 | `chain_afunix.js`, `core.js`, `mem.js`, `int64.js`, `ps4_offsets.js`, `rpc_worker.js`, `payload.bin` | the bootstrap |
 | `stages/01_fire_bh.js` | step 1 - kernel chain + `.text` patches |
 | `stages/02_hen_def.js` | step 3 - the `H4` loader |
-| `patches/hen_1404_v2.bin` | the HEN 2.2.0 blob that `H4.load()` fetches |
+| `patches/goldhen_2.4b19.bin` | GoldHEN v2.4b19, the payload `H4.load()` fetches |
+| `patches/hen_1404_v2.bin` | old HEN 2.2.0 blob, kept but no longer loaded |
 | `fw14_patch_kexec_1404.js`, `patches/1404patch.bin` | the kernel patch set ported from 14.02 |
 | `hen.bin`, `kpayload.bin` | build outputs of the 14.04 HEN port |
 
@@ -68,7 +69,7 @@ file the console runs. The repository stores files byte-for-byte
 (`.gitattributes` turns off line-ending conversion), so a checkout on any OS
 hashes the same:
 
-    sha256sum chain_afunix.js stages/01_fire_bh.js stages/02_hen_def.js patches/hen_1404_v2.bin
+    sha256sum chain_afunix.js stages/01_fire_bh.js stages/02_hen_def.js patches/goldhen_2.4b19.bin
 
 ## Documents
 

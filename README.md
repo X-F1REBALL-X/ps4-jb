@@ -5,7 +5,7 @@ Two hosts in this repo:
 | Firmware | How it runs | Entry |
 |---|---|---|
 | **9.00 - 14.02** | Static WebKit host (GitHub Pages or local) | `host/` |
-| **14.04** | PC Python one-button HEN server | `host-1404/` |
+| **14.04** | PC Python one-button GoldHEN server | `host-1404/` |
 
 ## 9.00 - 14.02 (live host)
 
@@ -31,6 +31,8 @@ Needs Python 3 on a PC on the same network as the console.
 5. Do not Refresh and do not go Back during the run.
 
 Files are under `host-1404/`, based on [saudid0s/1404hen](https://github.com/saudid0s/1404hen). Details and hashes: `host-1404/README-1404.md`.
+
+Payload: GoldHEN v2.4b19 (`host-1404/patches/goldhen_2.4b19.bin`, 324984 bytes), loaded in place of HEN. GoldHEN v2.4b19 is not an official 14.04 build, so the first press on hardware is the test.
 
 ## Credits
 

@@ -1,4 +1,4 @@
-# FW 14.04 - one-button HEN
+# FW 14.04 - one-button GoldHEN
 
 Press **JB** on the console. That is the whole operating procedure.
 
@@ -20,7 +20,7 @@ absence of an error.
 |---|------|------|------------------------------|
 | 1 | kernel chain + .text patches | `stages/01_fire_bh.js` | `SAFE-TO-DIE` |
 | 2 | safe-exit gate | a one-line read of `window.__SR_SAFE` | `"safe":true` |
-| 3 | HEN loader | `stages/02_hen_def.js` | `H4 ready` |
+| 3 | payload loader | `stages/02_hen_def.js` | `H4 ready` |
 | 4 | payload allowlist | `H4.load()` | `"passed":true` |
 | 5 | map RWX + copy | `H4.mapit()` | `"spotBad":0` |
 | 6 | byte read-back | `H4.check()` | `"ready":true` |
@@ -86,17 +86,27 @@ and `blockpool_create` (`82628050`), not assumed.
 | `mem.js` | 28202 | `4a1b688e8061372b` | verbatim |
 | `rpc_worker.js` | 6534 | `b3b0e3ee54284764` | verbatim |
 | `stages/01_fire_bh.js` | 236374 | `5c4dd0da8bebb05a` | fire BH, as it ran |
-| `stages/02_hen_def.js` | 12519 | `672be0be205c0df7` | the H4 loader, as it ran |
-| `patches/hen_1404_v2.bin` | 574464 | `15bcd0bb546e2164` | the HEN 2.2.0 blob |
-| `serve_1404.py` | 31921 | `0ed6d86c20645613` | `serve_zrm.py` + `/jb` + `/jbstat` |
+| `stages/02_hen_def.js` | 11128 | `c0c65a52513231b7` | the H4 loader, now GoldHEN |
+| `patches/goldhen_2.4b19.bin` | 324984 | `7d5985ae6ffd22d6` | GoldHEN v2.4b19, the loaded payload |
+| `patches/hen_1404_v2.bin` | 574464 | `15bcd0bb546e2164` | old HEN 2.2.0 blob, kept but no longer loaded |
+| `serve_1404.py` | 32008 | `32d0a69596190dc8` | `serve_zrm.py` + `/jb` + `/jbstat` |
 
 Two rows were re-measured on 2026-12-16 against the files on disk: the page
 was slimmed (7004 B, `03a136d3c4d266ca`) and the server was edited (30044 B,
 `edd7ba4d01c0c815`) after this table was first written.
 
-The blob's full sha256 is
-`15bcd0bb546e2164e2640bcded2fa8835d4f769b5043288c9636bc7ec37210fe`, and
-`H4.load()` refuses to proceed unless its own 16 structural gates pass on it.
+The loaded payload is now **GoldHEN v2.4b19** (`host/src/ps4/payload.bin`,
+copied here as `patches/goldhen_2.4b19.bin`). Its full sha256 is
+`7d5985ae6ffd22d66f2a25dd56d0ce3212f87fdd4e67bd7d309401bba2991870`, and
+`H4.load()` refuses to proceed unless its 6 identity gates pass on it:
+`bytes` (324984), `head_e9`, `entry` (0x16ab), `chunks` (5),
+`goldTag` (`[GoldHEN]` at 0x4f263) and `noHen` (no bare `[HEN]` tag).
+
+**GoldHEN v2.4b19 is the latest GoldHEN, but not an official FW 14.04 build**
+(GoldHEN targets up to ~12.02). Step 1 has already applied the kernel `.text`
+patches, so this does not brick, but GoldHEN may simply fail to initialise on
+14.04. The first real press on hardware is the test. The old HEN 2.2.0 blob
+(`patches/hen_1404_v2.bin`) is kept in the tree but is no longer loaded.
 
 ## Operating notes, learned the hard way
 
