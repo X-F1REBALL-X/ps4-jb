@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title></title>
+<title>PS4 9.00-14.04 Jailbreak</title>
 <style>
+/* ===== UI: base & layout (options rail width: 23rem; keep .wrap padding-right, .ver-pill right and #footer right in sync) ===== */
 *{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
 html,body{height:100%}
 body{
@@ -68,15 +69,17 @@ body{
   cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.28);
 }
 #run:disabled{opacity:.75;cursor:default}
+button:focus,.mini:focus,a:focus{outline:3px solid #fff;outline-offset:2px}
+.settings .mini{cursor:pointer}
 #run.retry{background:#ffd000;background:-webkit-linear-gradient(0deg,#ffd000,#ffe566);background:linear-gradient(90deg,#ffd000,#ffe566)}
-#sub{margin:.55rem 0 0;color:#d7e2ff;font-size:.86rem;font-weight:700}
+#sub{margin:.55rem 0 0;color:#d7e2ff;font-size:.95rem;font-weight:700}
 #homeInfo{
   width:min(720px,100%);margin:.6rem auto 0;padding:.75rem 1.4rem .7rem;text-align:center;
   background:#1239a8;border:2px solid #2a5fd4;border-radius:22px;
   box-shadow:0 6px 20px rgba(0,0,0,.22);
 }
 #homeInfo .label,#loaderInfo .label{
-  margin:0 0 .4rem;font-size:.78rem;font-weight:800;letter-spacing:.14em;
+  margin:0 0 .4rem;font-size:.92rem;font-weight:800;letter-spacing:.14em;
   text-transform:uppercase;color:#ffe566;
 }
 .hi-row{
@@ -156,7 +159,7 @@ body.done #progBar{width:100%!important;background:#ffe566;background:-webkit-li
 }
 #loaderInfo .label + .hi-row + .label{margin-top:.55rem}
 
-/* Options rail */
+/* ===== UI: options rail ===== */
 .settings{
   position:fixed;top:0;right:0;bottom:0;width:23rem;z-index:40;
   overflow-y:auto;padding:1.35rem 1.25rem 1.8rem;text-align:left;
@@ -166,8 +169,8 @@ body.done #progBar{width:100%!important;background:#ffe566;background:-webkit-li
   box-shadow:-10px 0 28px rgba(0,0,0,.28);
 }
 .settings .label{margin:0 0 .85rem;font-size:1.15rem;font-weight:800;color:#ffe566;letter-spacing:.01em}
-.settings .label.slim{margin:1.15rem 0 .45rem;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe566}
-.settings .hint{color:#d7e2ff;opacity:.9;font-size:.84rem;font-weight:700;margin:.45rem 0 0}
+.settings .label.slim{margin:1.15rem 0 .45rem;font-size:.92rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe566}
+.settings .hint{color:#d7e2ff;opacity:.9;font-size:.95rem;font-weight:700;margin:.45rem 0 0}
 .settings .opt{
   display:block;width:100%;min-height:3.3rem;padding:.85rem 1rem;margin:0;
   border-radius:14px;text-align:center;font:inherit;cursor:default;
@@ -175,17 +178,17 @@ body.done #progBar{width:100%!important;background:#ffe566;background:-webkit-li
   box-shadow:0 2px 10px rgba(0,0,0,.18);color:#ffe566;
 }
 .settings .opt .t{display:block;font-size:1.05rem;font-weight:800}
-.settings .opt .d{display:block;font-size:.78rem;color:#d7e2ff;margin-top:.2rem;font-weight:700}
+.settings .opt .d{display:block;font-size:.92rem;color:#d7e2ff;margin-top:.2rem;font-weight:700}
 .settings .chip-row{margin:.35rem 0 0}
 .settings .mini{
   display:inline-block;margin:.25rem .25rem 0 0;padding:.45rem .75rem;border-radius:999px;
-  background:#1848c8;border:1.5px solid #2a5fd4;color:#ffe566;font-weight:800;font-size:.85rem;
+  background:#1848c8;border:1.5px solid #2a5fd4;color:#ffe566;font-weight:800;font-size:.95rem;
 }
 .settings .mini.on{background:#ffe566;color:#1239a8;border-color:#ffe566}
 
 #footer{
   position:fixed;left:0;right:23rem;bottom:.7rem;margin:0;padding:0;z-index:2;
-  text-align:center;color:#d7e2ff;font-size:.85rem;font-weight:700;pointer-events:none;
+  text-align:center;color:#d7e2ff;font-size:.95rem;font-weight:700;pointer-events:none;
 }
 #footer a{pointer-events:auto;color:#ffe566;text-decoration:none}
 #footer b{font-weight:800}
@@ -206,11 +209,12 @@ body.running #loader,body.done #loader,body.fail #loader{display:-webkit-box;dis
 body.welcome #ghWelcome{display:block!important}
 body.welcome #splash,body.welcome #loader,body.welcome .settings,body.welcome .ver-pill,body.welcome #footer,body.welcome .wrap{display:none!important}
 
+/* ===== UI: narrow screens - options move below the main card instead of disappearing ===== */
 @media (max-width:1100px){
-  .wrap{padding-right:1.4rem}
-  .settings{display:none}
+  .wrap{padding-right:1.4rem;padding-bottom:1.4rem}
+  .settings{position:static;width:min(720px,100%);margin:1rem auto 0;border:2px solid #2a5fd4;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
   .ver-pill{right:1rem}
-  #footer{right:0}
+  #footer{position:static;margin-top:1rem}
   .home-title{font-size:2.4rem}
 }
 
@@ -222,9 +226,9 @@ body.welcome #splash,body.welcome #loader,body.welcome .settings,body.welcome .v
 .hrow:last-child{border:0}
 .hrow .ok{color:#7dffb3}.hrow .fail{color:#ff8a8a}.hrow .hang{color:#ffc857}
 .hrow .hmeta{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:.1rem;min-width:0}
-.hrow .hdate{display:block;font-weight:600;color:#9db0d8;font-variant-numeric:tabular-nums;font-size:.82rem}
+.hrow .hdate{display:block;font-weight:600;color:#c3d2f5;font-variant-numeric:tabular-nums;font-size:.82rem}
 .hrow .hdur{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800}
-#historyEmpty{margin:.35rem 0 0;color:#9db0d8;font-size:.9rem}
+#historyEmpty{margin:.35rem 0 0;color:#c3d2f5;font-size:.9rem}
 #historyEmpty[hidden]{display:none!important}
 .settings .mini.model-pick.on{background:#ffe566;color:#1239a8;border-color:#ffe566}
 </style>
@@ -261,7 +265,7 @@ window.jailbreakSuccess = function () {
   // __fbOnDone not ready yet; finishUI will show welcome
 };
 </script>
-<script>try{document.title='';}catch(e){}</script>
+<script>try{document.title='PS4 9.00-14.04 Jailbreak';}catch(e){}</script>
 <div id="ghWelcome" aria-hidden="true"><img src="welcome-goldhen.jpg" alt="Welcome to GoldHEN by SiSTRo" width="1280" height="720"></div>
 <div class="wrap">
   <div class="ver-pill" id="appVer">9.00-14.04</div>
@@ -285,7 +289,7 @@ window.jailbreakSuccess = function () {
         <div class="startrow">
           <button id="run" type="button">Start</button>
         </div>
-        <p id="sub">Press Start when ready</p>
+        <p id="sub" aria-live="polite">Press Start when ready</p>
       </section>
 
       <section class="card home-info" id="homeInfo" aria-label="Console info">
@@ -316,16 +320,16 @@ window.jailbreakSuccess = function () {
           <i></i>
         </div>
       </div>
-      <p class="pill-run" id="status">GoldHEN will load</p>
-      <div id="progWrap" hidden aria-hidden="true">
+      <p class="pill-run" id="status" aria-live="polite">GoldHEN will load</p>
+      <div id="progWrap" hidden role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div id="progTrack"><div id="progBar"></div></div>
         <div id="progressPct">0%</div>
         <div id="progLabel">Ready</div>
       </div>
       <p id="elapsedMsg">0s</p>
-      <p id="msg">DONE</p>
-      <div id="successMsg"><span class="check"></span> Jailbroken</div>
-      <div id="failMsg">Jailbreak failed - refresh the page and try again</div>
+      <p id="msg" aria-live="polite">DONE</p>
+      <div id="successMsg" aria-live="polite"><span class="check"></span> Jailbroken</div>
+      <div id="failMsg" aria-live="polite">Jailbreak failed - refresh the page and try again</div>
     </section>
 
     <section class="card postjb-info" id="loaderInfo" aria-label="Payloads and console">
@@ -352,7 +356,7 @@ window.jailbreakSuccess = function () {
     <p class="hint" id="payloadHint">GoldHEN for FW 9.00 - 14.04</p>
     <p class="label slim">Timing</p>
     <div class="chip-row">
-      <span class="mini" id="autoStartTile" tabindex="0" role="button" style="cursor:pointer">Auto-start <span id="autoStartState">Off</span></span>
+      <span class="mini" id="autoStartTile" tabindex="0" role="button" aria-pressed="false" style="cursor:pointer">Auto-start <span id="autoStartState">Off</span></span>
     </div>
     <p class="hint" id="autoHint">Press to turn on. Starts the jailbreak 3 seconds after the page opens.</p>
     <div class="recent-head">
@@ -545,7 +549,7 @@ window.jailbreakSuccess = function () {
   (function bindHistoryClear() {
     var btn = document.getElementById('historyClear');
     if (!btn) return;
-    function go() { clearHistory(); }
+    function go() { if (!window.confirm || window.confirm('Clear run history?')) clearHistory(); }
     btn.onclick = go;
     btn.onkeydown = function (e) {
       var k = e.keyCode || e.which;
@@ -813,6 +817,7 @@ window.jailbreakSuccess = function () {
     if (tile) {
       if (autoOn) tile.className = 'mini on';
       else tile.className = 'mini';
+      tile.setAttribute('aria-pressed', autoOn ? 'true' : 'false');
     }
   }
   detectInfo();
