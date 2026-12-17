@@ -1,29 +1,10 @@
 CACHE MANIFEST
-# ps4-jb 9.00-14.04 (rev 6)
+# ps4-jb 9.00-14.04 (rev 7)
 
 ./
 src/main.js?v=ghb19
-bin/goldhen.bin
-bin/goldhen_1402.bin
-bin/goldhen_1404.bin
-bin/hen.bin
-bin/hen_1404.bin
-bin/patches/1001.bin
-bin/patches/1100.bin
-bin/patches/1150.bin
-bin/patches/1200.bin
-bin/patches/1250.bin
-bin/patches/1300.bin
-bin/patches/1302.bin
-bin/patches/1350.bin
-bin/patches/1352.bin
-bin/patches/1400.bin
-bin/patches/1402.bin
 index.html
-js/afterglow.js
 js/chain_afunix.js
-js/chain_lapse.js
-js/chain_poops.js
 js/core.js
 js/int64.js
 js/jb.js

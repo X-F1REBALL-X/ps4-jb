@@ -38,7 +38,7 @@ export const REQUIRED_KEYS = [
    js/jb.js and js/afterglow.js both take their paths from here. */
 export const GOLDHEN_BIN = "bin/goldhen.bin";
 export const GOLDHEN_1402_BIN = "bin/goldhen_1402.bin";
-export const GOLDHEN_1404_BIN = "bin/goldhen_1404.bin";
+export const GOLDHEN_1404_BIN = "src/ps4/payload.bin";
 export const HEN_BIN = "bin/hen.bin";
 export const HEN_1404_BIN = "bin/hen_1404.bin";
 
