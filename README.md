@@ -1,26 +1,29 @@
 # PS4 Host
 
-Two hosts in this repo:
+Static WebKit host for PS4 **9.00 - 14.04** (GitHub Pages or local), with offline AppCache support.
 
 | Firmware | How it runs | Entry |
 |---|---|---|
-| **9.00 - 14.02** | Static WebKit host (GitHub Pages or local) | `host/` |
-| **14.04** | PC Python one-button GoldHEN server | `host-1404/` |
+| **9.00 - 14.04** | Static WebKit host (GitHub Pages or local) | `host/` |
 
-## 9.00 - 14.02 (live host)
+## 9.00 - 14.04 (live host)
 
 https://x-f1reball-x.github.io/ps4-jb/
 
 1. Fully power on the console (not Rest Mode).
 2. Open the PS4 browser to the live URL.
 3. Press **Start** and wait for the stages.
-4. On success GoldHEN loads and the welcome screen shows.
+4. On success GoldHEN loads. On 9.00 - 14.02 the welcome screen shows; on 14.04 the page stays on the finished state.
 
-Payload: GoldHEN v2.4b19 (`host/src/ps4/payload.bin`, 324984 bytes).
+The page uses AppCache (`host/cache.appcache`), so after the first load its files are cached on the console for offline use.
+
+Payload: GoldHEN v2.4b19 (`host/src/ps4/payload.bin` for 9.00 - 14.02, `host/bin/goldhen_1404.bin` for 14.04; 324984 bytes each).
 
 Local: `.\start-host.ps1` then open the printed `http://` URL on the console.
 
-## 14.04 (PC host)
+## 14.04 alternative (optional PC host)
+
+`host-1404/` is an optional local PC server for 14.04. It is not required: 14.04 also works from the live host above.
 
 Windows, no Python install needed. Pick one:
 
