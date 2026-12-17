@@ -1,28 +1,44 @@
-﻿# PS4 Host 9.00 - 14.02
+﻿# PS4 Host
 
-WebKit and kernel jailbreak host for PlayStation 4 firmware **9.00 through 14.02**.
-After the stages finish it loads **GoldHEN**.
+Two hosts in this repo:
 
-## Live host
+| Firmware | How it runs | Entry |
+|---|---|---|
+| **9.00 - 14.02** | Static WebKit host (GitHub Pages or local) | `host/` |
+| **14.04** | PC Python one-button HEN server | `host-1404/` |
+
+## 9.00 - 14.02 (live host)
 
 https://x-f1reball-x.github.io/ps4-jb/
-
-## Payload
-
-- **GoldHEN** (`host/src/ps4/payload.bin`, 298776 bytes)
-
-## How to use
 
 1. Fully power on the console (not Rest Mode).
 2. Open the PS4 browser to the live URL.
 3. Press **Start** and wait for the stages.
 4. On success GoldHEN loads and the welcome screen shows.
 
+Payload: GoldHEN (`host/src/ps4/payload.bin`, 298776 bytes).
+
+Local: `.\start-host.ps1` then open the printed `http://` URL on the console.
+
+## 14.04 (PC host)
+
+Needs Python 3 on a PC on the same network as the console.
+
+1. Fully power on the console (not Rest Mode). Cold boot between attempts.
+2. On the PC run `.\start-host-1404.ps1`.
+3. On the PS4 browser open `http://<pc-ip>:1992/index.html`.
+4. Wait until the button says **JB**, then press it once.
+5. Do not Refresh and do not go Back during the run.
+
+Files are under `host-1404/`, based on [saudid0s/1404hen](https://github.com/saudid0s/1404hen). Details and hashes: `host-1404/README-1404.md`.
+
 ## Credits
 
-- **ufm42** - Wobkot exploit chain
-- **SiSTR0 / GoldHEN team** - GoldHEN
-- **X-F1REBALL-X** - host UI
+- **ufm42** - Wobkot exploit chain (9.00 - 14.02)
+- **saudid0s / SaudiDos** - 14.04 one-button HEN host
+- **Mansour** - 14.04 kernel work credited upstream
+- **SiSTR0 / GoldHEN team** - GoldHEN / HEN payloads
+- **X-F1REBALL-X** - host packaging and UI
 
 ## Disclaimer
 
@@ -31,3 +47,4 @@ For consoles you own. Use at your own risk.
 ## License
 
 GNU Affero General Public License v3.0. See `LICENSE`.
+Upstream `host-1404/` files keep the notices from saudid0s/1404hen.
