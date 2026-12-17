@@ -45,7 +45,7 @@ commands and the operating notes are in [README-1404.md](README-1404.md).
 - **One press per boot.** A second run in the same boot cannot work. Cold boot
   between attempts.
 - **Do not Refresh and do not go Back** while a run is in progress.
-- HEN restarts SceShellUI itself, so the screen blinks and the page closes.
+- GoldHEN restarts SceShellUI itself, so the screen blinks and the page closes.
   That is step 7 succeeding, not a crash.
 
 ## Repository layout

@@ -3,3 +3,5 @@ host-old/
 
 
 host-1404/zrm_log.txt
+__pycache__/
+*.pyc

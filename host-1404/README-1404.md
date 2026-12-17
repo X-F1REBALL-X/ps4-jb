@@ -115,7 +115,7 @@ patches, so this does not brick, but GoldHEN may simply fail to initialise on
   the kexec stage sees the kernel already patched. Cold boot between attempts.
 - **Do not Refresh and do not go Back.** Reloading a page that is driving the
   exploit kills it.
-- HEN restarts SceShellUI itself, so the screen blinks and this page closes.
+- GoldHEN restarts SceShellUI itself, so the screen blinks and this page closes.
   That is step 7 succeeding, not a crash.
 - Nothing on the console is deleted: `/data/hen`, `hen.ini`, plugins and
   settings are left as they are.
