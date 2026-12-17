@@ -243,7 +243,7 @@ window.__fbShowWelcomeNow = function () {
       var img = w.getElementsByTagName('img')[0];
       if (img && !img.__fbShown) {
         img.__fbShown = 1;
-        try { img.src = 'welcome-goldhen.jpg'; } catch (e2) {}
+        if (!img.complete || !img.naturalWidth) { try { img.src = 'welcome-goldhen.jpg'; } catch (e2) {} }
       }
     }
   } catch (e) {}
@@ -944,7 +944,7 @@ window.jailbreakSuccess = function () {
         q1404.set('payload', 'goldhen');
         if (!q1404.has('h1')) q1404.set('h1', '1');
         if (!q1404.has('repl')) q1404.set('repl', '1');
-        if (!q1404.has('verbose')) q1404.set('verbose', '1');
+        if (!q1404.has('verbose')) q1404.set('verbose', '0');
         if (!q1404.has('slots')) q1404.set('slots', '5000000');
         if (!q1404.has('primattempts')) q1404.set('primattempts', '3');
         var qs1404 = q1404.toString();
@@ -1075,6 +1075,15 @@ window.jailbreakSuccess = function () {
   window.__fbOnDone = function () {
     if (window.__fbDoneOnce) return;
     window.__fbDoneOnce = 1;
+    if (isFw1404()) {
+      try { if (bodyObs) bodyObs.disconnect(); } catch (eO) {}
+      try { sessionStorage.setItem('fb_jb_done', '1'); } catch (eS) {}
+      clearAuto();
+      stopElapsed();
+      try { if (typeof window.__fbSetPayload === 'function') window.__fbSetPayload(true); } catch (e) {}
+      try { if (typeof window.__fbShowWelcomeNow === 'function') window.__fbShowWelcomeNow(); } catch (eW) {}
+      return;
+    }
     try { sessionStorage.setItem('fb_jb_done', '1'); } catch (eS) {}
     clearAuto();
     freezeElapsed();
@@ -1166,8 +1175,10 @@ window.jailbreakSuccess = function () {
     }
   };
   hide();
+  var bodyObs = null;
   if (typeof MutationObserver !== 'undefined') {
-    new MutationObserver(hide).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    bodyObs = new MutationObserver(hide);
+    bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
   /* AppCache offline handler */
