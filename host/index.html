@@ -227,22 +227,6 @@ body.welcome #splash,body.welcome #loader,body.welcome .settings,body.welcome .v
 #historyEmpty{margin:.35rem 0 0;color:#c3d2f5;font-size:.9rem}
 #historyEmpty[hidden]{display:none!important}
 .settings .mini.model-pick.on{background:#ffe566;color:#1239a8;border-color:#ffe566}
-/* ===== UI: menu music mute toggle ===== */
-#muteBtn{
-  position:fixed;top:1rem;left:1rem;z-index:35;
-  width:2.5rem;height:2.5rem;padding:0;margin:0;border-radius:999px;
-  background:#1239a8;border:2px solid #ffe566;color:#ffe566;cursor:pointer;
-  box-shadow:0 4px 12px rgba(0,0,0,.25);
-  display:-webkit-box;display:-webkit-flex;display:flex;
-  -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
-}
-#muteBtn svg{display:block;width:1.25rem;height:1.25rem}
-#muteBtn .ic-off{display:none}
-#muteBtn.muted .ic-on{display:none}
-#muteBtn.muted .ic-off{display:block}
-#muteBtn[hidden]{display:none!important}
-body.running #muteBtn,body.done #muteBtn,body.fail #muteBtn,body.welcome #muteBtn{display:none!important}
-#bgMusic{position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 </style>
   <link rel="preload" as="image" href="welcome-goldhen.jpg">
 </head>
@@ -278,11 +262,6 @@ window.jailbreakSuccess = function () {
 };
 </script>
 <script>try{document.title='PS4 9.00-14.04 Jailbreak';}catch(e){}</script>
-<video id="bgMusic" src="ambient.mp4" autoplay loop playsinline preload="auto" width="1" height="1"></video>
-<button id="muteBtn" type="button" aria-label="Mute music" aria-pressed="false" title="Mute music">
-  <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#ffe566"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#ffe566" stroke-width="2" stroke-linecap="round"/></svg>
-  <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#ffe566"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="#ffe566" stroke-width="2" stroke-linecap="round"/></svg>
-</button>
 <div id="ghWelcome" aria-hidden="true"><img src="welcome-goldhen.jpg" alt="Welcome to GoldHEN by SiSTRo" width="1280" height="720"></div>
 <div class="wrap">
   <div class="ver-pill" id="appVer">9.00-14.04</div>
@@ -916,110 +895,7 @@ window.jailbreakSuccess = function () {
   }
   window.__fbShowRetry = function () { applyRetryStyle(); };
 
-  /* ===== Menu music (plays only on the Start screen; fully released when startOnce runs) ===== */
-  var bgMusic = document.getElementById('bgMusic');
-  var muteBtn = document.getElementById('muteBtn');
-  var MUSIC_MUTE_KEY = 'ps4jb-music-muted';
-  var bgMusicStopped = false;
-  var bgUnlockBound = false;
-  var bgMuted = false;
-  try { bgMuted = localStorage.getItem(MUSIC_MUTE_KEY) === '1'; } catch (eM0) { bgMuted = false; }
-  function bgPaintMute() {
-    if (!muteBtn) return;
-    /* Show the off icon when the user muted OR when playback has not started yet (autoplay blocked). */
-    var off = bgMuted || !bgMusic || bgMusic.paused;
-    var label = bgMuted ? 'Unmute music' : (off ? 'Play music' : 'Mute music');
-    muteBtn.className = off ? 'muted' : '';
-    muteBtn.setAttribute('aria-pressed', bgMuted ? 'true' : 'false');
-    muteBtn.setAttribute('aria-label', label);
-    muteBtn.setAttribute('title', label);
-  }
-  function bgRemoveUnlock() {
-    if (!bgUnlockBound) return;
-    bgUnlockBound = false;
-    try { document.removeEventListener('pointerdown', bgUnlock, true); } catch (eU0) {}
-    try { document.removeEventListener('mousedown', bgUnlock, true); } catch (eU1) {}
-    try { document.removeEventListener('touchstart', bgUnlock, true); } catch (eU2) {}
-    try { document.removeEventListener('keydown', bgUnlock, true); } catch (eU3) {}
-  }
-  function bgAddUnlock() {
-    if (bgUnlockBound || bgMusicStopped) return;
-    bgUnlockBound = true;
-    try { document.addEventListener('pointerdown', bgUnlock, true); } catch (eU4) {}
-    try { document.addEventListener('mousedown', bgUnlock, true); } catch (eU5) {}
-    try { document.addEventListener('touchstart', bgUnlock, true); } catch (eU6) {}
-    try { document.addEventListener('keydown', bgUnlock, true); } catch (eU7) {}
-  }
-  function bgInside(node, el) {
-    while (node) { if (node === el) return true; node = node.parentNode; }
-    return false;
-  }
-  function bgPlay() {
-    if (!bgMusic || bgMusicStopped || bgMuted || !bgMusic.getAttribute('src')) return;
-    try {
-      var p = bgMusic.play();
-      if (p && typeof p.then === 'function') {
-        p.then(function () { bgRemoveUnlock(); bgPaintMute(); }, function () { bgAddUnlock(); bgPaintMute(); });
-      } else if (bgMusic.paused) {
-        bgAddUnlock();
-      }
-    } catch (eP) { bgAddUnlock(); }
-    bgPaintMute();
-  }
-  function bgUnlock(e) {
-    if (bgMusicStopped) { bgRemoveUnlock(); return; }
-    var t = e && (e.target || e.srcElement);
-    if (bgInside(t, b) || bgInside(t, muteBtn)) return; /* Start stops music; mute button handles itself */
-    if (starting || wasStarted()) { bgRemoveUnlock(); return; }
-    bgRemoveUnlock();
-    bgPlay();
-  }
-  function stopBgMusic() {
-    bgMusicStopped = true;
-    bgRemoveUnlock();
-    try {
-      if (bgMusic) {
-        bgMusic.pause();
-        try { bgMusic.currentTime = 0; } catch (eS0) {}
-        bgMusic.removeAttribute('src');
-        bgMusic.load();
-      }
-    } catch (eS1) {}
-    try { if (muteBtn) { muteBtn.hidden = true; muteBtn.disabled = true; } } catch (eS2) {}
-  }
-  function bgToggleMute() {
-    if (bgMusicStopped || !bgMusic) return;
-    if (!bgMuted && bgMusic.paused) {
-      /* Not muted by the user, just not playing yet (autoplay blocked): first click starts the music. */
-      bgRemoveUnlock();
-      bgPlay();
-      return;
-    }
-    bgMuted = !bgMuted;
-    try { if (bgMuted) localStorage.setItem(MUSIC_MUTE_KEY, '1'); else localStorage.removeItem(MUSIC_MUTE_KEY); } catch (eT0) {}
-    try {
-      if (bgMuted) { bgMusic.pause(); }
-      else { bgRemoveUnlock(); bgPlay(); }
-    } catch (eT1) {}
-    bgPaintMute();
-  }
-  function bgOnState() { if (!bgMusicStopped) bgPaintMute(); }
-  if (bgMusic && muteBtn) {
-    if (alreadyDone() || wasStarted()) {
-      stopBgMusic();
-    } else {
-      bgPaintMute();
-      muteBtn.onclick = bgToggleMute;
-      try { bgMusic.addEventListener('playing', bgOnState, false); } catch (eS4) {}
-      try { bgMusic.addEventListener('play', bgOnState, false); } catch (eS5) {}
-      try { bgMusic.addEventListener('pause', bgOnState, false); } catch (eS6) {}
-      try { bgMusic.muted = false; bgMusic.volume = 0.6; } catch (eV) {}
-      bgPlay();
-    }
-  }
-
   function startOnce() {
-    try { stopBgMusic(); } catch (eBg) {}
     if (starting || b.disabled || alreadyDone()) return;
     if (document.body.className.indexOf('done') >= 0 || document.body.className.indexOf('welcome') >= 0) return;
     starting = true;

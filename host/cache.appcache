@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# ps4-jb 9.00-14.04 (rev 19)
+# ps4-jb 9.00-14.04 (rev 20)
 
 ./
 src/main.js?v=ghb19
@@ -25,7 +25,6 @@ src/thread.js
 src/userland.js
 src/worker.js
 welcome-goldhen.jpg
-ambient.mp4
 
 NETWORK:
 *
