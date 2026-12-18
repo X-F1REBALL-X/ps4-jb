@@ -325,7 +325,7 @@ window.jailbreakSuccess = function () {
       <p class="pill-run" id="status" aria-live="polite">Preparing...</p>
       <div id="runSteps" aria-label="Progress">
         <span class="rstep" data-step="1">1. Preparing</span>
-        <span class="rstep" data-step="2">2. Loading GoldHEN</span>
+        <span class="rstep" data-step="2">2. Jailbreaking</span>
         <span class="rstep" data-step="3">3. Done</span>
       </div>
       <p id="elapsedMsg">0s</p>
@@ -485,7 +485,7 @@ window.jailbreakSuccess = function () {
       elapsedStart = 0;
       if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
       startElapsed();
-      if (statusEl) statusEl.textContent = 'Loading GoldHEN';
+      if (statusEl) statusEl.textContent = 'Please wait...';
       setRunStep(2);
     } catch (e) {}
   };
