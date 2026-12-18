@@ -231,19 +231,9 @@
   H.check = function () {
     if (!H.map || !H.bin) return "nothing mapped";
     var b = H.bin, bad = 0, first = -1;
-    var n4 = b.length & ~3;
-    for (var i = 0; i < n4; i += 4) {
-      var got = p.read4(H.map.add32(i)) >>> 0;
-      var exp = (b[i] | (b[i + 1] << 8) | (b[i + 2] << 16)
-                 | (b[i + 3] << 24)) >>> 0;
-      if (got !== exp)
-        for (var k = 0; k < 4; k++)
-          if (((got >>> (k * 8)) & 0xff) !== b[i + k]) {
-            bad++; if (first < 0) first = i + k; }
-    }
-    for (var j = n4; j < b.length; j++)
-      if ((p.read1(H.map.add32(j)) & 0xff) !== b[j]) {
-        bad++; if (first < 0) first = j; }
+    for (var i = 0; i < b.length; i++)
+      if ((p.read1(H.map.add32(i)) & 0xff) !== b[i]) {
+        bad++; if (first < 0) first = i; }
     var nz = 0;
     for (var q = b.length; q < b.length + 0x4000; q += 8)
       if ((p.read4(H.map.add32(q)) >>> 0) !== 0) nz++;
@@ -279,31 +269,14 @@
     if (pb !== 0x55 && pb !== 0xf3)
       return "pthread_create prologue 0x" + hx2(pb) + " -- refusing";
     var hbuf = alloc(64); hbuf.u8.fill(0);
-    var launchStatusKey = "ps4jb-launch-status";
-    var launchAt = Date.now();
-    try {
-      localStorage.setItem(launchStatusKey, JSON.stringify({
-        state: "launching", time: launchAt, payload: H.kind
-      }));
-    } catch (e) { }
     var rc = callAddr(pthr, hbuf.addr, new int64(0, 0),
                       H.map, new int64(0, 0)).i32 | 0;
     var handle = new int64(hbuf.dv.getUint32(0, true),
                            hbuf.dv.getUint32(4, true));
     H.started = (rc === 0);
-    try {
-      if (H.started) {
-        localStorage.setItem(launchStatusKey, JSON.stringify({
-          state: "started", time: Date.now(), payload: H.kind
-        }));
-      } else {
-        localStorage.removeItem(launchStatusKey);
-      }
-    } catch (e) { }
     L("GO", "pthread_create @" + pthr + " prologue 0x" + hx2(pb)
       + " rc " + rc + " handle " + handle + " entry 0x"
-      + H.entry.toString(16) + " STARTED=" + H.started
-      + " recovery-marker=" + (H.started ? "saved" : "cleared"));
+      + H.entry.toString(16) + " STARTED=" + H.started);
     return JSON.stringify({ step: "go", rc: rc, handle: String(handle),
       pthread: String(pthr), entry: "0x" + H.entry.toString(16),
       started: H.started, errno: rc ? E() : 0 });

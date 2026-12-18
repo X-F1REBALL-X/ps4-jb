@@ -26,7 +26,7 @@ function readQueryString() {
     return location.search || location.hash.slice(1) || window.__gr1404Query || "";
 }
 const INIT_PARAMS = new URLSearchParams(readQueryString());
-const SHOW_LOG = /(^|[?&#])log=1(&|$|#)/i.test(readQueryString());
+const SHOW_LOG = INIT_PARAMS.get("log") === "1";
 const TELEMETRY = INIT_PARAMS.get("telemetry") === "1";
 const VERBOSE = INIT_PARAMS.get("verbose") === "1";
 if (HAS_WEBHOOK) {
@@ -19007,8 +19007,6 @@ function makeRpc(worker) {
                     markQuiet("JB" + stepNum + "-RES", raw.slice(0, 800));
                     failMsg = alreadyPatched
                         ? "step 1: kernel already patched (27/27) -- full restart (cold boot) required"
-                        : (out && typeof out.HALTED === "string")
-                        ? "PS4 Pro DMEM stopped: " + out.HALTED
                         : "step " + stepNum + " (" + label + "): gate failed";
                     allStagesOk = false;
                     break;
