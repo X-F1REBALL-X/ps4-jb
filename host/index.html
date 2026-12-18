@@ -1088,6 +1088,8 @@ window.jailbreakSuccess = function () {
       try { if (bodyObs) bodyObs.disconnect(); } catch (eO) {}
       try { sessionStorage.setItem('fb_jb_done', '1'); } catch (eS) {}
       clearAuto();
+      freezeElapsed();
+      try { recordRun('ok'); } catch (eR14) {}
       stopElapsed();
       try { if (typeof window.__fbSetPayload === 'function') window.__fbSetPayload(true); } catch (e) {}
       try { if (typeof window.__fbShowWelcomeNow === 'function') window.__fbShowWelcomeNow(); } catch (eW) {}
