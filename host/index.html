@@ -122,6 +122,32 @@ button:focus,.mini:focus,a:focus{outline:3px solid #fff;outline-offset:2px}
 }
 #status{display:none}
 body.running #status{display:block}
+
+/* Pure-CSS activity bar while running (no JS timer / DOM updates) */
+#runBar{
+  display:none;position:relative;width:100%;max-width:30rem;height:.7rem;
+  margin:.1rem auto .6rem;overflow:hidden;border-radius:999px;
+  background:#0d2b7a;border:2px solid #2a5fd4;box-shadow:inset 0 2px 4px rgba(0,0,0,.3);
+}
+#runBar span{
+  position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:999px;
+  background:#ffe566;background:-webkit-linear-gradient(0deg,#ffe566,#ffd000);
+  background:linear-gradient(90deg,#ffe566,#ffd000);
+  -webkit-transform:translateX(-100%);transform:translateX(-100%);
+  -webkit-animation:runBarSlide 1.6s ease-in-out infinite;
+  animation:runBarSlide 1.6s ease-in-out infinite;
+  will-change:transform;
+}
+@-webkit-keyframes runBarSlide{
+  0%{-webkit-transform:translateX(-100%);transform:translateX(-100%)}
+  100%{-webkit-transform:translateX(250%);transform:translateX(250%)}
+}
+@keyframes runBarSlide{
+  0%{-webkit-transform:translateX(-100%);transform:translateX(-100%)}
+  100%{-webkit-transform:translateX(250%);transform:translateX(250%)}
+}
+body.running #runBar{display:block}
+body.done #runBar,body.fail #runBar,body.welcome #runBar{display:none!important}
 #elapsedMsg{
   margin:.55rem 0 .65rem;color:#ffe566;font-weight:800;font-size:1.55rem;
   letter-spacing:.04em;display:none;font-variant-numeric:tabular-nums;
@@ -316,7 +342,8 @@ window.jailbreakSuccess = function () {
           <i></i>
         </div>
       </div>
-      <p class="pill-run" id="status" aria-live="polite">GoldHEN will load</p>
+      <p class="pill-run" id="status" aria-live="polite">Preparing...</p>
+      <div id="runBar" aria-hidden="true"><span></span></div>
       <p id="elapsedMsg">0s</p>
       <p id="msg" aria-live="polite">DONE</p>
       <div id="successMsg" aria-live="polite"><span class="check"></span> Jailbroken</div>
@@ -459,7 +486,7 @@ window.jailbreakSuccess = function () {
       elapsedStart = 0;
       if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
       startElapsed();
-      if (statusEl) statusEl.textContent = 'Loading GoldHEN';
+      if (statusEl) statusEl.textContent = isFw1404() ? 'Running... (~20s)' : 'Loading GoldHEN';
     } catch (e) {}
   };
 
