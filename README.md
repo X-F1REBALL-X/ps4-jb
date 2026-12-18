@@ -12,6 +12,16 @@ https://x-f1reball-x.github.io/ps4-jb/
 
 After the first load, files are cached offline automatically.
 
+## PS4 Pro
+
+**PS4 Pro on firmware 14.04 is currently not supported.**
+
+On PS4 Pro 14.04 the jailbreak gets through the WebKit (userland) stage, but then stops in Stage 1 (`host/js/stages/01_fire_bh.js`), which plans the DMEM memory layout for the kernel exploit. The planner needs one candidate (`q`) that has both the free prime blocks and a free gate block it requires. On the tested PS4 Pro the free DMEM blocks and the free gate region fall into different `q` ranges that never overlap, including after the extended Pro fallback and the multi-slab search, so no valid plan exists for this memory map.
+
+When that happens, Stage 1 halts safely at its DMEM checks ("NOTHING fired, no pool opened") instead of running an unverified exploit path, and GoldHEN is not loaded. A full cold boot and disconnecting USB drives did not change the memory map. The optional manual DMEM release (`pro_dmem_manual=1`) is experimental and has not been tested. PS4 Pro support on 14.04 is still under investigation.
+
+On 9.00 - 14.02, PS4 Pro uses a different exploit path: the Wobkot chain with the Afterglow kernel exploit (`host/src/`), which does not use the 14.04 DMEM planner. This path is not affected by the DMEM issue above and has been tested on PS4 Pro.
+
 ## Credits
 
 - **ufm42** - Wobkot (9.00 - 14.02)
