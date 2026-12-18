@@ -58,11 +58,51 @@ function terse(s) {
   return s;
 }
 
-const SHOW_LOG = params.get("log") === "1";
+const SHOW_LOG = /(^|[?&#])log=1(&|$|#)/i.test(location.search + "&" + location.hash.slice(1));
 if (SHOW_LOG && document.body) document.body.className = "log";
+function recentPayloadLaunch() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("ps4jb-launch-status") || "null");
+    const age = saved ? Date.now() - Number(saved.time) : -1;
+    if (saved && saved.state === "started" && age >= 0 && age < 600000 &&
+        (saved.payload === "hen" || saved.payload === "goldhen")) return saved;
+  } catch (e) {}
+  return null;
+}
 function finishUI(ok) {
-  if (SHOW_LOG || !document.body) return;
-  document.body.className = ok ? "done" : "fail";
+  if (!document.body) return;
+  const confirmedLaunch = !ok ? recentPayloadLaunch() : null;
+  if (confirmedLaunch) ok = true;
+  if (!ok) {
+    const manualDmemSkipped = lines.some((line) =>
+      line.indexOf("PRO-DMEM-MANUAL-SKIP") !== -1,
+    );
+    const dmemPlanMissing = lines.some((line) =>
+      line.indexOf("PLAN-NONE") !== -1,
+    );
+    const webkitCoreFailed = lines.some((line) =>
+      line.indexOf("CORE-GIVE-UP") !== -1 || line.indexOf("STEP4D-FAILED") !== -1,
+    );
+    const stageState = document.getElementById("state");
+    const stageFailure = stageState ? stageState.textContent : "";
+    const msg = document.getElementById("msg");
+    if (msg && stageFailure.indexOf("PS4 Pro DMEM stopped:") === 0) {
+      msg.textContent = stageFailure;
+    } else if (msg && manualDmemSkipped && dmemPlanMissing) {
+      msg.textContent =
+        "PS4 Pro 14.04: no safe DMEM plan for this boot. No memory was released.";
+    } else if (msg && dmemPlanMissing) {
+      msg.textContent =
+        "Stopped: DMEM map is not compatible with the available plan.";
+    } else if (msg && webkitCoreFailed) {
+      msg.textContent =
+        "Stopped in WebKit stage before reaching DMEM.";
+    } else if (msg && stageFailure.indexOf("gate failed") !== -1) {
+      msg.textContent =
+        "Stopped before GoldHEN launch: chain gate check failed.";
+    }
+  }
+  document.body.className = (ok ? "done" : "fail") + (SHOW_LOG ? " log" : "");
 }
 /* mark() posts every line with an XMLHttpRequest, which on this console is
    the right thing for a chain that makes a few hundred of them and the wrong

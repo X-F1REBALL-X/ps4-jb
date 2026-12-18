@@ -194,6 +194,12 @@ body.done #progBar{width:100%!important;background:#ffe566;background:-webkit-li
 #footer b{font-weight:800}
 
 #wrap,#out,#state,#ramBox,#spin{display:none!important}
+body.log #wrap,body.log #wrap #out,body.log #wrap #state{display:block!important}
+body.log #wrap{position:static;margin:.6rem auto 0;max-width:96%;text-align:left}
+body.log #wrap #state{font-size:1.05rem;font-weight:800;color:#ffe566;margin:.2rem 0;white-space:pre-wrap;word-break:break-word}
+body.log #wrap #state.bad{color:#ff8a8a}
+body.log #wrap #out{max-height:22rem;overflow:auto;white-space:pre-wrap;word-break:break-word;font:12px/1.35 Consolas,monospace;color:#d7e2ff;background:rgba(0,0,0,.35);padding:.4rem .6rem;border-radius:6px}
+body.log #wrap #out .bad{color:#ff8a8a}body.log #wrap #out .warn{color:#ffc857}body.log #wrap #out .ok{color:#7dffb3}
 body.running #splash,body.done #splash,body.fail #splash{display:none!important}
 body.running #loader,body.done #loader,body.fail #loader{display:-webkit-box;display:-webkit-flex;display:flex}
 
@@ -947,6 +953,10 @@ window.jailbreakSuccess = function () {
         q1404.delete('webhook');
         q1404.delete('webhook_ck');
         q1404.set('payload', 'goldhen');
+        if (!q1404.has('model')) {
+          var cm1404 = cachedModel();
+          if (/Pro$/i.test(cm1404)) q1404.set('model', 'pro');
+        }
         if (!q1404.has('h1')) q1404.set('h1', '1');
         if (!q1404.has('repl')) q1404.set('repl', '1');
         if (!q1404.has('verbose')) q1404.set('verbose', '0');
@@ -1149,10 +1159,11 @@ window.jailbreakSuccess = function () {
     var w = document.getElementById('wrap');
     var o = document.getElementById('out');
     var r = document.getElementById('ramBox');
-    if (w) { w.style.display = 'none'; w.hidden = true; }
-    if (o) { o.style.display = 'none'; }
+    var logMode = /(^|[?&#])log=1(&|$|#)/i.test((location.search || '') + '&' + (location.hash || '').slice(1));
+    if (w && !logMode) { w.style.display = 'none'; w.hidden = true; }
+    if (o && !logMode) { o.style.display = 'none'; }
     if (r) { r.style.display = 'none'; }
-    if (document.body.className.indexOf('log') >= 0) {
+    if (!logMode && document.body.className.indexOf('log') >= 0) {
       document.body.className = document.body.className.replace(/\blog\b/g, '').replace(/^\s+|\s+$/g, '');
       if (document.body.className.indexOf('done') < 0 && document.body.className.indexOf('fail') < 0) {
         document.body.className = (document.body.className + ' running').replace(/^\s+/, '');
@@ -1172,7 +1183,7 @@ window.jailbreakSuccess = function () {
         stopElapsed();
         showLoader();
         setPayloadTag('FAIL', 'off');
-        if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+        if (msgEl) { if (!msgEl.textContent || msgEl.textContent === 'DONE') msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
         if (failMsgEl) failMsgEl.style.display = 'block';
         clearAuto();
         detectInfo();
