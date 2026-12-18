@@ -227,6 +227,12 @@ body.welcome #splash,body.welcome #loader,body.welcome .settings,body.welcome .v
 #historyEmpty{margin:.35rem 0 0;color:#c3d2f5;font-size:.9rem}
 #historyEmpty[hidden]{display:none!important}
 .settings .mini.model-pick.on{background:#ffe566;color:#1239a8;border-color:#ffe566}
+#runSteps{display:none}
+body.running #runSteps,body.done #runSteps{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.45rem;margin:.55rem 0 0}
+body.fail #runSteps,body.welcome #runSteps{display:none!important}
+.rstep{padding:.25rem .6rem;border-radius:999px;font-size:.82rem;border:1px solid rgba(255,255,255,.22);color:#c3d2f5;background:rgba(18,57,168,.35)}
+.rstep.active{border-color:#ffe566;color:#ffe566;background:#1239a8;font-weight:700}
+.rstep.done{border-color:#5fe39a;color:#5fe39a;background:rgba(20,90,55,.45)}
 </style>
   <link rel="preload" as="image" href="welcome-goldhen.jpg">
 </head>
@@ -317,6 +323,11 @@ window.jailbreakSuccess = function () {
         </div>
       </div>
       <p class="pill-run" id="status" aria-live="polite">Preparing...</p>
+      <div id="runSteps" aria-label="Progress">
+        <span class="rstep" data-step="1">1. Preparing</span>
+        <span class="rstep" data-step="2">2. Loading GoldHEN</span>
+        <span class="rstep" data-step="3">3. Done</span>
+      </div>
       <p id="elapsedMsg">0s</p>
       <p id="msg" aria-live="polite">DONE</p>
       <div id="successMsg" aria-live="polite"><span class="check"></span> Jailbroken</div>
@@ -452,6 +463,21 @@ window.jailbreakSuccess = function () {
     if (elapsedStart) paintElapsed(formatElapsed(Date.now() - elapsedStart));
   }
 
+  function setRunStep(step) {
+    try {
+      var box = document.getElementById('runSteps');
+      if (!box) return;
+      var spans = box.getElementsByTagName('span');
+      for (var i = 0; i < spans.length; i++) {
+        var n = parseInt(spans[i].getAttribute('data-step'), 10);
+        if (n < step) spans[i].className = 'rstep done';
+        else if (n === step) spans[i].className = (step === 3) ? 'rstep done' : 'rstep active';
+        else spans[i].className = 'rstep';
+      }
+    } catch (e) {}
+  }
+  window.__fbSetStep = setRunStep;
+
   window.__fbStartElapsed = function () {
     try {
       elapsedFrozen = false;
@@ -459,7 +485,8 @@ window.jailbreakSuccess = function () {
       elapsedStart = 0;
       if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
       startElapsed();
-      if (statusEl) statusEl.textContent = isFw1404() ? 'Running... (~20s)' : 'Loading GoldHEN';
+      if (statusEl) statusEl.textContent = 'Loading GoldHEN';
+      setRunStep(2);
     } catch (e) {}
   };
 
@@ -905,6 +932,7 @@ window.jailbreakSuccess = function () {
     setPayloadTag('WAIT', 'off');
     if (elapsedMsgEl) elapsedMsgEl.textContent = '';
     if (statusEl) statusEl.textContent = 'Preparing...';
+    setRunStep(1);
     /* Timer starts only when the real jailbreak chain begins (__fbStartElapsed). */
     detectInfo();
     if (isFw1404()) {
@@ -1053,6 +1081,7 @@ window.jailbreakSuccess = function () {
   };
 
   window.__fbOnDone = function () {
+    try { setRunStep(3); } catch (eSt) {}
     if (window.__fbDoneOnce) return;
     window.__fbDoneOnce = 1;
     if (isFw1404()) {
