@@ -231,9 +231,19 @@
   H.check = function () {
     if (!H.map || !H.bin) return "nothing mapped";
     var b = H.bin, bad = 0, first = -1;
-    for (var i = 0; i < b.length; i++)
-      if ((p.read1(H.map.add32(i)) & 0xff) !== b[i]) {
-        bad++; if (first < 0) first = i; }
+    var n4 = b.length & ~3;
+    for (var i = 0; i < n4; i += 4) {
+      var got = p.read4(H.map.add32(i)) >>> 0;
+      var exp = (b[i] | (b[i + 1] << 8) | (b[i + 2] << 16)
+                 | (b[i + 3] << 24)) >>> 0;
+      if (got !== exp)
+        for (var k = 0; k < 4; k++)
+          if (((got >>> (k * 8)) & 0xff) !== b[i + k]) {
+            bad++; if (first < 0) first = i + k; }
+    }
+    for (var j = n4; j < b.length; j++)
+      if ((p.read1(H.map.add32(j)) & 0xff) !== b[j]) {
+        bad++; if (first < 0) first = j; }
     var nz = 0;
     for (var q = b.length; q < b.length + 0x4000; q += 8)
       if ((p.read4(H.map.add32(q)) >>> 0) !== 0) nz++;

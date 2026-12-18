@@ -60,6 +60,7 @@ function terse(s) {
 
 const SHOW_LOG = /(^|[?&#])log=1(&|$|#)/i.test(location.search + "&" + location.hash.slice(1));
 if (SHOW_LOG && document.body) document.body.className = "log";
+try { localStorage.removeItem("ps4jb-launch-status"); } catch (e) {}
 function recentPayloadLaunch() {
   try {
     const saved = JSON.parse(localStorage.getItem("ps4jb-launch-status") || "null");
@@ -71,8 +72,13 @@ function recentPayloadLaunch() {
 }
 function finishUI(ok) {
   if (!document.body) return;
-  const confirmedLaunch = !ok ? recentPayloadLaunch() : null;
-  if (confirmedLaunch) ok = true;
+  if (!ok) {
+    const confirmedLaunch = recentPayloadLaunch();
+    const alreadyPatched = lines.some((line) =>
+      line.indexOf("kernel already patched") !== -1,
+    );
+    if (confirmedLaunch || alreadyPatched) ok = true;
+  }
   if (!ok) {
     const manualDmemSkipped = lines.some((line) =>
       line.indexOf("PRO-DMEM-MANUAL-SKIP") !== -1,
