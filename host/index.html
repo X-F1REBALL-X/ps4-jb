@@ -300,8 +300,6 @@ window.jailbreakSuccess = function () {
           <div class="hi-chip"><span class="k">Model</span><b id="hiModel">-</b></div>
           <div class="hi-chip"><span class="k">FW</span><b id="hiFw">-</b></div>
           <div class="hi-chip"><span class="k">Chain</span><b id="hiChain">-</b></div>
-          <span class="hi-br" aria-hidden="true"></span>
-          <div class="hi-chip"><span class="k">Auto-start</span><b id="hiAuto">-</b></div>
         </div>
       </section>
     </main>
@@ -356,11 +354,6 @@ window.jailbreakSuccess = function () {
       <span class="d" id="payloadVer">v2.4b19</span>
     </div>
     <p class="hint" id="payloadHint">GoldHEN for FW 9.00 - 14.04</p>
-    <p class="label slim">Timing</p>
-    <div class="chip-row">
-      <span class="mini" id="autoStartTile" tabindex="0" role="button" aria-pressed="false" style="cursor:pointer">Auto-start <span id="autoStartState">Off</span></span>
-    </div>
-    <p class="hint" id="autoHint">Press to turn on. Starts the jailbreak 3 seconds after the page opens.</p>
     <div class="recent-head">
       <p class="label slim">Recent</p>
       <span class="mini" id="historyClear" tabindex="0" role="button">Clear Log</span>
@@ -407,7 +400,8 @@ window.jailbreakSuccess = function () {
   var MODELKEY = 'ps4jb-model';
   var IPKEY = 'ps4jb-ip';
   var autoTimer = 0;
-  function autoEnabled() { try { return localStorage.getItem(AUTOKEY) === '1'; } catch (e) { return false; } }
+  try { localStorage.removeItem(AUTOKEY); } catch (e) {}
+  function autoEnabled() { return false; }
   var LIMIT = 10;
   var starting = false;
   var elapsedTimer = 0;
@@ -808,16 +802,12 @@ window.jailbreakSuccess = function () {
     if (kind) model = displayModel(kind) || kind;
     else if (!model || model === '-') model = 'PlayStation 4';
     CHAIN = isFw1404() ? 'AF_UNIX' : 'Afterglow';
-    var autoOn = autoEnabled();
-
     setText('hiModel', model);
     setText('hiFw', fw);
     setText('hiChain', CHAIN);
-    setText('hiAuto', autoOn ? 'On' : 'Off');
     setText('ldModel', model);
     setText('ldFw', fw);
     setText('ldChain', CHAIN);
-    setText('autoStartState', autoOn ? 'On' : 'Off');
     if (fw && fw !== '-') {
       setText('appVer', '9.00-14.04');
       var ht = document.querySelector('.home-title');
@@ -826,12 +816,6 @@ window.jailbreakSuccess = function () {
       if (tm) tm.innerHTML = '<span class="wk">PS4</span> ' + fw + ' Jailbreak';
       var ph = document.getElementById('payloadHint');
       if (ph) ph.textContent = 'GoldHEN for FW ' + fw;
-    }
-    var tile = document.getElementById('autoStartTile');
-    if (tile) {
-      if (autoOn) tile.className = 'mini on';
-      else tile.className = 'mini';
-      tile.setAttribute('aria-pressed', autoOn ? 'true' : 'false');
     }
   }
   detectInfo();
@@ -1032,19 +1016,6 @@ window.jailbreakSuccess = function () {
       startOnce();
     }, 1000);
   }
-  var autoTile = document.getElementById('autoStartTile');
-  function toggleAuto() {
-    if (starting) return;
-    var on = !autoEnabled();
-    try { if (on) localStorage.setItem(AUTOKEY, '1'); else localStorage.removeItem(AUTOKEY); } catch (e) {}
-    detectInfo();
-    if (on) beginAutoCountdown(); else cancelAutoTimer();
-  }
-  if (autoTile) {
-    autoTile.onclick = toggleAuto;
-    autoTile.onkeydown = function (e) { var k = e.keyCode || e.which; if (k === 13 || k === 32) { toggleAuto(); if (e.preventDefault) e.preventDefault(); } };
-  }
-
   b.onclick = function () {
     try { if (sessionStorage.getItem('fb_jb_done') === '1') { var s=document.getElementById('sub'); if (s) s.textContent='Already jailbroken this session. Close browser to retry.'; return; } } catch (e) {}
 
@@ -1221,8 +1192,6 @@ window.jailbreakSuccess = function () {
   } else if (wasStarted() && document.body.className.indexOf('done') < 0 && document.body.className.indexOf('welcome') < 0) {
     applyRetryStyle();
     setTimeout(function () { startOnce(); }, 250);
-  } else if (autoEnabled()) {
-    beginAutoCountdown();
   }
 })();
 </script>
