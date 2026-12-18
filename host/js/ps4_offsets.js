@@ -597,7 +597,7 @@ PS4["14.04"] = {
     "state=14.04-hen (saudid0s/1404hen) shares=14.00-userland " +
     "webkit=byte-identical-to-13.50/14.00/14.02 " +
     "kernel=afunix+01_fire_bh (js/chain_afunix.js + js/stages/) " +
-    "payload=goldhen_1404.bin|hen_1404.bin",
+    "payload=src/ps4/payload.bin",
   wk_expm1_builtin: 0x2586880,
   wk_JSFunction_m_function: 0x28,
   wk_POP_RDI_RET: 0x5c480,
