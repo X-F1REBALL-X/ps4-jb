@@ -580,7 +580,7 @@ PS4["14.02"] = Object.assign({}, PS4["14.00"], {
   fw_status:
     "state=14.02 webkit=inherited-from-14.00 (checked at runtime) " +
     "kernel=afterglow-apm-UAF (js/afterglow.js: 14.02 tables from mansoor0x/sps) " +
-    "kpatch=1402.bin payload=goldhen_1402.bin|hen_1404.bin bug=apm",
+    "kpatch=1402.bin payload=src/ps4/payload.bin bug=apm",
   kpatch: "1402.bin",
   payload: undefined,
 });
