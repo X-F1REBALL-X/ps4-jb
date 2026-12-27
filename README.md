@@ -12,7 +12,7 @@ https://x-f1reball-x.github.io/ps4-jb/
 
 After the first load, files are cached offline automatically.
 
-**14.05 offline tip:** Caching the main page alone is not enough. Press **Start** once while online so the 14.05 page caches too, then exit and turn off internet. Offline runs finish in 7-9 seconds (online takes 83 seconds).
+**14.05 offline tip:** Caching the main page alone is not enough. Press **Start** once while online so the 14.05 page caches too, then exit and turn off internet. Runs finish in 7-9 seconds both online and offline.
 
 ## PS4 Pro
 
